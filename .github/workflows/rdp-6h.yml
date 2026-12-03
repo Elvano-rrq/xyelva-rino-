@@ -1,8 +1,9 @@
 # rdpfree-workflow-schema: 5
-# 1.1.28: tambah fps_boost, samp_antiban, mumu, portmap_host/portmap_port,
-#         dan opsi akses portmap/railway. Penanda skema sengaja tetap 5 supaya
-#         kontrak web-next/src/lib/workflow-contract.ts tetap menerima workflow.
-#         Input baru semuanya required:false, jadi repo lama tetap kompatibel.
+# FIX 2026-12-02: GitHub hanya mengizinkan max 25 inputs untuk workflow_dispatch
+# (asli 24 + solver + solver_port + gdrive = 27 -> file ditolak "Invalid workflow file").
+# Jadi solver_port dihapus (port tetap 8787, ubah di file ini kalau perlu) dan
+# gdrive dihapus (otomatis aktif kalau secret GDRIVE_SA_JSON_B64 terisi).
+# Total inputs sekarang 25: 24 asli + solver.
 name: RdpFree — RDP 6 Jam
 
 on:
@@ -199,19 +200,6 @@ on:
         options:
           - ya
           - tidak
-      solver_port:
-        description: 'Port Solver Server (akses via Tailscale)'
-        required: false
-        default: '8787'
-        type: string
-      gdrive:
-        description: 'Cadangkan state juga ke Google Drive (butuh secret GDRIVE_SA_JSON_B64 + GDRIVE_FOLDER_ID)'
-        required: false
-        default: 'ya'
-        type: choice
-        options:
-          - ya
-          - tidak
 
 permissions:
   contents: write
@@ -254,8 +242,8 @@ jobs:
       DISCORD: ${{ inputs.discord || 'tidak' }}
       PERPANJANG_OTOMATIS: ${{ inputs.perpanjang_otomatis || 'ya' }}
       SOLVER: ${{ inputs.solver || 'ya' }}
-      SOLVER_PORT: ${{ inputs.solver_port || '8787' }}
-      GDRIVE_ENABLED: ${{ inputs.gdrive || 'ya' }}
+      SOLVER_PORT: '8787'
+      GDRIVE_ENABLED: ${{ secrets.GDRIVE_SA_JSON_B64 != '' && 'ya' || 'tidak' }}
       GDRIVE_SA_JSON_B64: ${{ secrets.GDRIVE_SA_JSON_B64 }}
       GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
       GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
@@ -493,8 +481,6 @@ jobs:
               discord             = "$($env:DISCORD)"
               perpanjang_otomatis = "$($env:PERPANJANG_OTOMATIS)"
               solver              = "$($env:SOLVER)"
-              solver_port         = "$($env:SOLVER_PORT)"
-              gdrive              = "$($env:GDRIVE_ENABLED)"
             }
           } | ConvertTo-Json -Depth 5
           try {
