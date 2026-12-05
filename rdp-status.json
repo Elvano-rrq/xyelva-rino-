@@ -13,11 +13,11 @@
   "rdp_user": "xyelva",
   "rdp_listen": ":::3389 (svchost) | 0.0.0.0:3389 (svchost) + handshake ok via 127.0.0.1",
   "rdp_denyts": true,
-  "started_at": "2026-12-04T19:52:52Z",
-  "expires_at": "2026-12-05T01:34:52Z",
+  "started_at": "2026-12-05T05:05:45Z",
+  "expires_at": "2026-12-05T10:47:45Z",
   "duration_menit": 342,
   "run_id": "47060913459",
-  "run_attempt": "6",
+  "run_attempt": "7",
   "run_number": "3",
   "run_url": "https://github.com/Elvano-rrq/xyelva-rino-/actions/runs/47060913459",
   "mode": "bersih+win10",
@@ -38,35 +38,35 @@
     "net35": "sudah ada"
   },
   "persist": {
-    "profile": "C:\\Users\\xyelva",
     "source": "xyrdp-state.7z.enc",
     "restored": true,
-    "files": 69918
+    "files": 21818,
+    "profile": "C:\\Users\\xyelva"
   },
   "storage": {
     "status": "ok",
     "mode": "boost-ringan",
-    "before_gb": 75.97,
-    "after_gb": 113.35,
+    "before_gb": 77.42,
+    "after_gb": 114.8,
     "gained_gb": 37.38,
     "removed_targets": 32,
     "drives": [
       {
-        "used_gb": 142.1,
-        "size_gb": 255.45,
         "letter": "C",
-        "free_gb": 113.35
+        "free_gb": 114.8,
+        "used_gb": 140.65,
+        "size_gb": 255.45
       },
       {
-        "used_gb": 3.0,
-        "size_gb": 150.0,
         "letter": "D",
-        "free_gb": 147.0
+        "free_gb": 147.0,
+        "used_gb": 3.0,
+        "size_gb": 150.0
       }
     ],
     "game_dir": "D:\\Games (disarankan untuk GTA)",
     "note": "Cleanup selesai. gained_gb adalah perubahan ruang aktual, bukan kapasitas yang dijanjikan. Target terkunci bisa tersisa.",
-    "updated_at": "2026-12-04T20:07:58.2728712Z"
+    "updated_at": "2026-12-05T05:15:15.5982832Z"
   },
   "fps_boost": {
     "status": "ok",
@@ -82,9 +82,9 @@
     ],
     "skipped": [],
     "applied_count": 8,
-    "elapsed_sec": 1.5,
+    "elapsed_sec": 1.4,
     "note": "Tweak rendering RDP & scheduler OS. Tidak menaikkan FPS game 3D tanpa GPU fisik; Mesa3D/WARP tetap dipakai.",
-    "updated_at": "2026-12-04T20:08:00.2485868Z"
+    "updated_at": "2026-12-05T05:15:17.3881421Z"
   },
   "win10": {
     "look": "ok",
@@ -95,18 +95,18 @@
     "note": "Tampilan Windows 10 (UI Windows Server 2022 = kernel/UI Windows 10 21H2)"
   },
   "media": {
+    "audio_output": "rdp_playback_enabled",
     "verification": "Login ulang, aktifkan mic di XyDesk dan izinkan Android. Uji Windows Settings > Sound > Input; kebijakan aktif bukan bukti capture end-to-end.",
-    "microphone": "rdp_capture_enabled",
     "wallpaper": "xyverse_configured_for_user_logon",
-    "audio_output": "rdp_playback_enabled"
+    "microphone": "rdp_capture_enabled"
   },
   "grafis": {
     "vulkan": "lavapipe 1.3 (CPU)",
-    "path": "C:\\XyRDP\\grafis\\mesa-x64",
-    "adapters": "Microsoft Hyper-V Video",
-    "opengl": "4.6 (Mesa llvmpipe system-wide x64/x86 + OpenGL ES 3.2)",
+    "mode": "software",
     "mesa": "26.3.1",
-    "mode": "software"
+    "path": "C:\\XyRDP\\grafis\\mesa-x64",
+    "opengl": "4.6 (Mesa llvmpipe system-wide x64/x86 + OpenGL ES 3.2)",
+    "adapters": "Microsoft Hyper-V Video"
   },
   "games": {
     "roblox": {
@@ -114,28 +114,28 @@
       "launcher": "C:\\Games\\Roblox\\Launch-Roblox-AntiVM.ps1",
       "catatan": "Instalasi resmi Roblox siap. VM dapat ditolak anti-cheat Roblox; tidak ada spoofing BIOS/bypass."
     },
-    "memu": {
-      "status": "ready",
-      "launcher": "C:\\Games\\MEmu\\Launch-MEmu.ps1"
-    },
-    "fivem": {
-      "status": true,
-      "sound": true
-    },
-    "minecraft_java": {
-      "status": "ready",
-      "tlauncher_jar": true,
-      "opengl46": true,
-      "prismlauncher": true,
-      "official_exe": true
-    },
     "ets2": {
-      "status": "ready",
-      "launcher": "C:\\Games\\ETS2\\Launch-ETS2-Free.ps1"
+      "launcher": "C:\\Games\\ETS2\\Launch-ETS2-Free.ps1",
+      "status": "ready"
     },
     "blender": {
+      "launcher": "C:\\Games\\Blender\\Launch-Blender.ps1",
+      "status": "ready"
+    },
+    "minecraft_java": {
+      "opengl46": true,
       "status": "ready",
-      "launcher": "C:\\Games\\Blender\\Launch-Blender.ps1"
+      "prismlauncher": true,
+      "official_exe": true,
+      "tlauncher_jar": true
+    },
+    "fivem": {
+      "sound": true,
+      "status": true
+    },
+    "memu": {
+      "launcher": "C:\\Games\\MEmu\\Launch-MEmu.ps1",
+      "status": "ready"
     }
   },
   "extras": {
@@ -147,8 +147,8 @@
     "admin": true
   },
   "tools_hub": {
-    "auto_start": true,
     "exe": "C:\\XyRDP\\tools\\XyDeskDashboard.exe",
+    "auto_start": true,
     "installed": true
   },
   "xydesk": {
@@ -171,19 +171,19 @@
   "akses": {
     "mode": "tailscale",
     "tailscale": {
-      "ip": "100.118.74.23",
       "note": "HP/PC harus login Tailscale pada tailnet yang sama. TCP 3389 harus diizinkan ACL.",
+      "ip": "100.101.49.36",
       "hostname": "rdpfree",
-      "magicdns": "rdpfree-5.tail1645eb.ts.net.",
-      "status": "ok"
+      "status": "ok",
+      "magicdns": "rdpfree-6.tail1645eb.ts.net."
     },
     "tunnel": {
-      "address": "100.118.74.23:3389",
+      "address": "100.101.49.36:3389",
       "port": 3389,
+      "selftest": "ok",
       "outside": "tailscale",
       "status": "ok",
-      "host": "100.118.74.23",
-      "selftest": "ok"
+      "host": "100.101.49.36"
     }
   }
 }
